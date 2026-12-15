@@ -19,11 +19,10 @@ export function Hero() {
   const { t } = useLanguage();
 
   const technologies = [
-    "Python",
-    "Next.js",
+    "Java",
+    "Spring Boot",
+    "REST APIs",
     "SQL",
-    "AWS",
-    "TypeScript",
   ];
 
   return (
@@ -35,7 +34,7 @@ export function Hero() {
         <div className="max-w-4xl mx-auto flex flex-col items-center text-center">
 
           {/* Avatar */}
-          <Avatar className="h-40 w-40 mb-8 border-4 border-primary/10">
+          <Avatar className="h-44 w-44 mb-8 border-4 border-primary/10">
             <AvatarImage
               src="https://avatars.githubusercontent.com/u/83482081?s=400&u=b4a9b2d3fcf7ad6e03cca5297952ba99e61ad651&v=4"
               alt={t("name")}
@@ -74,7 +73,7 @@ export function Hero() {
           {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row gap-4 mt-10">
             <Button size="lg" asChild>
-              <a href="/Resume_SD_Joao.pdf" download>
+              <a href="/CV_Joao_Sales.pdf" download>
                 <Download className="mr-2 h-4 w-4" />
                 {t("downloadResume")}
               </a>

@@ -4,148 +4,179 @@ import { useLanguage } from "../language/language-provider";
 import { Button } from "../ui/button";
 import { ExternalLink, Github } from "lucide-react";
 
-export function Experience() {
-  const { t } = useLanguage();
-
-type Experience = {
+type ExperienceItem = {
   title: string;
   company: string;
   period: string;
   description: string;
-  image?: string;
+  logo: string;
   certificateUrl?: string;
   repoUrl?: string;
-  previewVideoUrl?: string;
 };
-  const experiences: Experience[] = [
-    {
-  title: "fullStackJunior",
-  company: "Dunnas",
-  period: "current",
-  description: "dunnasDesc",
-      image: "https://media.licdn.com/dms/image/v2/D4D0BAQGG_PyIEk0O0w/company-logo_200_200/B4DZfW8646GkAM-/0/1751657983926/evertecbr_logo?e=2147483647&v=beta&t=JfFBdoywSNX0CpLaIKF_RDkECICIDoaXw6XiaiGiGdo",
-},
-    {
-      title: "fullStackIntern",
-      company: "prefeitura",
-      period: "completed",
-      description: "prefeituraDesc",
-      image: "https://media.licdn.com/dms/image/v2/D4D0BAQGG_PyIEk0O0w/company-logo_200_200/B4DZfW8646GkAM-/0/1751657983926/evertecbr_logo?e=2147483647&v=beta&t=JfFBdoywSNX0CpLaIKF_RDkECICIDoaXw6XiaiGiGdo",
-    },
-    {
-      title: "researchScholarship",
-      company: "higiaWay",
-      period: "completed",
-      description: "higiaWayDesc",
-    },
-    {
-      title: "volunteerDeveloper",
-      company: "languageLearningApp",
-      period: "completed",
-      description: "languageLearningAppDesc",
-    },
-    {
-      title: "intern",
-      company: "compassUol",
-      period: "completed",
-      description: "compassUolDesc",
-    },
-    {
-      title: "volunteerInstructor",
-      company: "universityCourses",
-      period: "completed",
-      description: "volunteerInstructorDesc",
-      repoUrl: "https://github.com/jovitif/cs-fundamentals",
-      certificateUrl: "src/assets/voluntario.pdf",
-    },
-  ];
 
+export function Experience() {
+  const { t } = useLanguage();
 
-return (
-  <section id="experience" className="py-20 bg-muted/50">
-    <div className="container">
-      <h2 className="text-3xl font-bold mb-8">{t("experience")}</h2>
-      <div className="space-y-6">
-        {experiences.map((exp, index) => {
-          const description = t(exp.description);
-          const lines = description.split('\n').filter(Boolean);
+const experiences: ExperienceItem[] = [
+  {
+    title: "dataEngineer",
+    company: "dunnas",
+    period: "dunnasDataPeriod",
+    description: "dunnasDataDesc",
+    logo: "/dunnas_logo.jpg",
+  },
+  {
+    title: "softwareDeveloper",
+    company: "dunnas",
+    period: "dunnasSoftwarePeriod",
+    description: "dunnasSoftwareDesc",
+    logo: "/dunnas_logo.jpg",
+  },
+  {
+    title: "fullStackIntern",
+    company: "prefeitura",
+    period: "prefeituraPeriod",
+    description: "prefeituraDesc",
+    logo: "/prefeituramossoro_logo.jpg",
+  },
+  {
+    title: "researchScholarship",
+    company: "higiaWay",
+    period: "higiaWayPeriod",
+    description: "higiaWayDesc",
+    logo: "/ufersa_logo.jpg",
+  },
+  {
+    title: "cloudDevelopmentIntern",
+    company: "compassUol",
+    period: "compassPeriod",
+    description: "compassUolDesc",
+    logo: "/compass_logo.jpg",
+  },
+  {
+    title: "volunteerInstructor",
+    company: "universityCourses",
+    period: "volunteerPeriod",
+    description: "volunteerInstructorDesc",
+    logo: "/ufersa_logo.jpg",
+    repoUrl: "https://github.com/jovitif/cs-fundamentals",
+    certificateUrl: "/certificates/voluntario.pdf",
+  },
+];
 
-          let listRendered = false;
+  return (
+    <section id="experience" className="py-20 bg-muted/10">
+      <div className="container">
+        <div className="mb-10">
+                      <div className="flex items-center gap-4 mb-4">
+    <span className="w-7 h-[2px] bg-primary" />
+    <span className="flex-1 h-px bg-border" />
+  </div>
+          <h2 className="text-3xl font-bold mb-3">
+            {t("experience")}<span className="text-primary">.</span>
+          </h2>
 
-          return (
-            <Card key={index}>
-              <CardHeader>
-                <CardTitle>{t(exp.title)}</CardTitle>
-              </CardHeader>
+          <p className="text-muted-foreground max-w-3xl">
+            {t("experienceDescription")}
+          </p>
+        </div>
 
-              <CardContent>
-                <p className="font-semibold">{t(exp.company)}</p>
-                <p className="text-sm text-muted-foreground">
-                  {t(exp.period)}
-                </p>
+  <div className="space-y-6">
+  {experiences.map((exp, index) => {
+    const responsibilities = t(exp.description)
+      .split("\n")
+      .filter((line) => line.trim().length > 0);
 
-                <div className="mt-2 space-y-1">
-                  {lines.map((line, i) => {
-                    if (line.trim().startsWith('-')) {
-                      if (listRendered) return null;
+    const logoOnLeft = index % 2 === 0;
 
-                      const listItems = lines
-                        .slice(i)
-                        .filter(l => l.trim().startsWith('-'));
+    return (
+      <Card
+        key={`${exp.title}-${index}`}
+        className="border-border/70 overflow-hidden"
+      >
+        <div
+          className={`flex flex-col sm:flex-row ${
+            !logoOnLeft ? "sm:flex-row-reverse" : ""
+          }`}
+        >
+          {/* Logo */}
+<div className="flex items-center justify-center p-6 sm:w-40 md:w-48 shrink-0 bg-muted/10 rounded-xl">           {/* Logo */}
+<div className="flex items-center justify-center p-6 sm:w-40 md:w-48 shrink-0 bg-muted/10 rounded-2xl overflow-hidden">
+  <img
+    src={exp.logo}
+    alt={`${t(exp.company)} logo`}
+    className="w-24 h-24 sm:w-28 sm:h-28 object-contain rounded-xl"
+    loading="lazy"
+  />
+</div>
+          </div>
 
-                      listRendered = true;
+          {/* Conteúdo */}
+          <div className="flex-1 min-w-0">
+            <CardHeader>
+              <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
+                <div>
+                  <CardTitle className="text-xl">
+                    {t(exp.title)}
+                  </CardTitle>
 
-                      return (
-                        <ul key={i} className="list-disc list-inside ml-4">
-                          {listItems.map((item, idx) => (
-                            <li key={idx}>
-                              {item.replace(/^-/, '').trim()}
-                            </li>
-                          ))}
-                        </ul>
-                      );
-                    }
-
-                    if (listRendered && line.trim().startsWith('-')) return null;
-
-                    return <p key={i}>{line}</p>;
-                  })}
+                  <p className="font-semibold mt-2">
+                    {t(exp.company)}
+                  </p>
                 </div>
 
-                <div className="mt-4 flex flex-wrap gap-3">
+                <span className="text-sm text-muted-foreground sm:text-right">
+                  {t(exp.period)}
+                </span>
+              </div>
+            </CardHeader>
+
+            <CardContent>
+              <ul className="space-y-2 list-disc list-outside ml-5 text-muted-foreground leading-relaxed">
+                {responsibilities.map((item, i) => (
+                  <li key={i}>
+                    {item.replace(/^-\s*/, "")}
+                  </li>
+                ))}
+              </ul>
+
+              {(exp.certificateUrl || exp.repoUrl) && (
+                <div className="mt-5 flex flex-wrap gap-3">
                   {exp.certificateUrl && (
-                    <Button asChild> 
-                    <a
-                      href={exp.certificateUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-xl bg-emerald-700 text-white transition-all duration-200 shadow-sm hover:shadow-md"
-                    >
-                      <ExternalLink className="mr-2 h-4 w-4" />
-                      {t("viewCertificate")}
-                    </a>
-                    </Button> 
+                    <Button asChild variant="outline" size="sm">
+                      <a
+                        href={exp.certificateUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <ExternalLink className="mr-2 h-4 w-4" />
+                        {t("viewCertificate")}
+                      </a>
+                    </Button>
                   )}
 
-                {exp.repoUrl && (
-                  <Button asChild >
-
-                    <a
-                      href={exp.repoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <Github className="mr-2 h-4 w-4" />
-                      {t("viewRepository")}
-                    </a>
-                  </Button>
-                )}                
+                  {exp.repoUrl && (
+                    <Button asChild variant="outline" size="sm">
+                      <a
+                        href={exp.repoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <Github className="mr-2 h-4 w-4" />
+                        {t("viewRepository")}
+                      </a>
+                    </Button>
+                  )}
+                </div>
+              )}
+            </CardContent>
           </div>
-              </CardContent>
-            </Card>
-          );
-        })}
+        </div>
+      </Card>
+    );
+  })}
+</div>
       </div>
-    </div>
-  </section>
-); }
+    </section>
+  );
+}

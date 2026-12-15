@@ -1,105 +1,279 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { useLanguage } from "../language/language-provider";
-import { Button } from "../ui/button";
-import { ExternalLink } from "lucide-react";
+import {
+  ExternalLink,
+  Github,
+  ArrowUpRight,
+  Code2,
+  Layers3,
+} from "lucide-react";
+
+type PersonalProject = {
+  title: string;
+  category: string;
+  description: string;
+  image: string;
+  technologies: string[];
+  highlights: string[];
+  url?: string;
+  linkType?: "demo" | "github";
+};
 
 export function PersonalProjects() {
   const { t } = useLanguage();
 
-  type PersonalProject = {
-    title: string;
-    company: string;
-    description: string;
-    image?: string;
-    acessUrl?: string;
-  };
-
   const projects: PersonalProject[] = [
     {
       title: "octofocusTitle",
-      company: "personalProject",
+      category: "octofocusCategory",
       description: "octofocusDesc",
       image: "/octofocus.png",
-      acessUrl: "https://octofocusai.vercel.app/",
+      technologies: [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Supabase",
+        "PostgreSQL",
+        "SaaS",
+        "AI Integration",
+      ],
+      highlights: [
+        "octofocusHighlight1",
+        "octofocusHighlight2",
+        "octofocusHighlight3",
+        "octofocusHighlight4",
+      ],
+      url: "https://octofocusai.vercel.app/",
+      linkType: "demo",
+    },
+    {
+      title: "tinaTitle",
+      category: "tinaCategory",
+      description: "tinaDesc",
+      image: "/tinaai.png",
+      technologies: [
+        "Python",
+        "Meta Graph API",
+        "Data Collection",
+        "Data Analytics",
+        "AI Agents",
+        "LLM Integration",
+        "Automation",
+      ],
+      highlights: [
+        "tinaHighlight1",
+        "tinaHighlight2",
+        "tinaHighlight3",
+        "tinaHighlight4",
+      ],
+      url: "https://github.com/jovitif/tina-ai",
+      linkType: "github",
+    },
+    {
+      title: "industrialvisionaiTitle",
+      category: "industrialvisionaiCategory",
+      description: "industrialvisionaiDesc",
+      image: "/industrialvisionai.png",
+      technologies: [
+        "Python",
+        "PyTorch",
+        "Computer Vision",
+        "Deep Learning",
+        "Anomaly Detection",
+        "FastAPI",
+        "timm",
+      ],
+      highlights: [
+        "industrialHighlight1",
+        "industrialHighlight2",
+        "industrialHighlight3",
+        "industrialHighlight4",
+      ],
+      url: "https://github.com/jovitif/industrial-vision-ai",
+      linkType: "github",
+    },
+    {
+      title: "voxlyaiTitle",
+      category: "voxlyCategory",
+      description: "voxlyaiDesc",
+      image: "/voxly.png",
+      technologies: [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Supabase",
+        "Generative AI",
+        "Language Learning",
+        "Conversational AI",
+      ],
+      highlights: [
+        "voxlyHighlight1",
+        "voxlyHighlight2",
+        "voxlyHighlight3",
+        "voxlyHighlight4",
+      ],
+      url: "https://voxly-ai-jovitifs-projects.vercel.app/",
+      linkType: "demo",
+    },
+    {
+      title: "prefeituraEtlTitle",
+      category: "prefeituraEtlCategory",
+      description: "prefeituraEtlDesc",
+      image: "/prefeituraetl.png",
+      technologies: [
+        "Python",
+        "Django",
+        "React",
+        "ETL",
+        "Data Integration",
+        "Data Transformation",
+        "AI Integration",
+      ],
+      highlights: [
+        "prefeituraHighlight1",
+        "prefeituraHighlight2",
+        "prefeituraHighlight3",
+        "prefeituraHighlight4",
+      ],
     },
   ];
 
   return (
-    <section id="personal-projects" className="py-20 bg-muted/50">
+    <section id="personal-projects" className="py-20">
       <div className="container">
-        <h2 className="text-3xl font-bold mb-8">{t("personalProjects")}</h2>
-        <div className="space-y-6">
-          {projects.map((project, index) => {
-            const description = t(project.description);
-            const lines = description.split('\n').filter(Boolean);
+          <div className="flex items-center gap-4 mb-4">
+    <span className="w-7 h-[2px] bg-primary" />
+    <span className="flex-1 h-px bg-border" />
+  </div>
+        <div className="mb-10 max-w-3xl">
+          
+          <h2 className="text-3xl font-bold tracking-tight mb-3">
+            {t("personalProjects")}<span className="text-primary">.</span>
+          </h2>
 
-            let listRendered = false;
+          <p className="text-muted-foreground leading-relaxed">
+            {t("personalProjectsDescription")}
+          </p>
+        </div>
 
-            return (
-              <Card key={index}>
-                <CardHeader>
-                  <div className="flex items-center gap-4">
-                    {project.image && (
-                      <img
-                        src={project.image}
-                        alt={t(project.title)}
-                        className="h-12 w-12 rounded-lg object-cover"
-                      />
-                    )}
-                    <CardTitle>{t(project.title)}</CardTitle>
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+          {projects.map((project) => (
+            <Card
+              key={project.title}
+              className="group flex h-full flex-col overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+            >
+              <CardHeader className="space-y-4">
+                <div className="flex items-center gap-3">
+                  <img
+                    src={project.image}
+                    alt={t(project.title)}
+                    loading="lazy"
+                    className="h-12 w-12 rounded-xl object-cover border"
+                  />
+
+                  <div className="min-w-0">
+                    <CardTitle className="text-lg">
+                      {t(project.title)}
+                    </CardTitle>
+
+                    <p className="text-xs text-muted-foreground mt-1">
+                      {t(project.category)}
+                    </p>
                   </div>
-                </CardHeader>
+                </div>
+              </CardHeader>
 
-                <CardContent>
-                  <p className="font-semibold">{t(project.company)}</p>
+              <CardContent className="flex flex-1 flex-col gap-5">
+                <p className="text-sm leading-relaxed text-muted-foreground">
+                  {t(project.description)}
+                </p>
 
-                  <div className="mt-2 space-y-1">
-                    {lines.map((line, i) => {
-                      if (line.trim().startsWith('-')) {
-                        if (listRendered) return null;
-
-                        const listItems = lines
-                          .slice(i)
-                          .filter(l => l.trim().startsWith('-'));
-
-                        listRendered = true;
-
-                        return (
-                          <ul key={i} className="list-disc list-inside ml-4">
-                            {listItems.map((item, idx) => (
-                              <li key={idx}>
-                                {item.replace(/^-/, '').trim()}
-                              </li>
-                            ))}
-                          </ul>
-                        );
-                      }
-
-                      if (listRendered && line.trim().startsWith('-')) return null;
-
-                      return <p key={i}>{line}</p>;
-                    })}
+                {/* Technical highlights */}
+                <div className="space-y-3">
+                  <div className="flex items-center gap-2">
+                    <Layers3 className="h-4 w-4 text-primary" />
+                    <h3 className="text-sm font-semibold">
+                      {t("technicalHighlights")}
+                    </h3>
                   </div>
 
-                  <div className="mt-4 flex flex-wrap gap-3">
-                    {project.acessUrl && (
-                      <Button asChild>
-                        <a
-                          href={project.acessUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-xl bg-emerald-700 text-white transition-all duration-200 shadow-sm hover:shadow-md"
-                        >
-                          <ExternalLink className="mr-2 h-4 w-4" />
-                          {t("AcessUrl")}
-                        </a>
-                      </Button>
-                    )}
+                  <ul className="space-y-2">
+                    {project.highlights.map((highlight) => (
+                      <li
+                        key={highlight}
+                        className="flex items-start gap-2 text-xs leading-relaxed text-muted-foreground"
+                      >
+                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                        <span>{t(highlight)}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {/* Technology tags */}
+                <div className="space-y-3">
+                  <div className="flex items-center gap-2">
+                    <Code2 className="h-4 w-4 text-primary" />
+                    <h3 className="text-sm font-semibold">
+                      {t("technologies")}
+                    </h3>
                   </div>
-                </CardContent>
-              </Card>
-            );
-          })}
+
+                  <div className="flex flex-wrap gap-1.5">
+                    {project.technologies.map((technology) => (
+                      <Badge
+                        key={technology}
+                        variant="secondary"
+                        className="text-[11px] font-medium"
+                      >
+                        {technology}
+                      </Badge>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Project link */}
+{project.url && (
+  <div className="mt-auto pt-2">
+    <Button asChild className="w-full gap-2">
+      <a
+        href={project.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`${t(
+          project.linkType === "demo"
+            ? "liveDemo"
+            : "sourceCode"
+        )}: ${t(project.title)}`}
+      >
+        {project.linkType === "demo" ? (
+          <ExternalLink className="h-4 w-4" />
+        ) : (
+          <Github className="h-4 w-4" />
+        )}
+
+        {t(
+          project.linkType === "demo"
+            ? "liveDemo"
+            : "sourceCode"
+        )}
+
+        <ArrowUpRight className="ml-auto h-4 w-4" />
+      </a>
+    </Button>
+  </div>
+)}
+              </CardContent>
+            </Card>
+          ))}
         </div>
       </div>
     </section>

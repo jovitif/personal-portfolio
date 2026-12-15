@@ -17,9 +17,9 @@ const Index = () => {
         <main className="pt-16">
           <Hero />
           <About />
+          <Skills />
           <Experience />
           <PersonalProjects />
-          <Skills />
           <Certifications />
           <Contact />
         </main>
